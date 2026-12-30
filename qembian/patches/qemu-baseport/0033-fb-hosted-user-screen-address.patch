@@ -1,0 +1,61 @@
+Hosted LCD: publish the user mapping of the frame buffer
+
+On the hosted board, DPlatChunkHw::LinearAddress is a kernel mapping. User code that writes it
+panics KERN-EXEC 3. Nokia N95 ScDv does that write: HAL::Get(EDisplayMemoryAddress) returns
+TVideoInfoV01::iVideoAddress, which was the kernel address. The shared display-memory chunk maps
+the same pages into the user window, so ScreenInfo and iVideoAddress publish that address.
+
+--- a/baseport/syborg/fb/syborg_fb.h
++++ b/baseport/syborg/fb/syborg_fb.h
+@@ -96,6 +96,7 @@
+   DPlatChunkHw* iChunk;
+   DPlatChunkHw* iSecureChunk;
+   DChunk* iMemoryChunk;			// qembian: the video RAM as a shared chunk, for HAL EDisplayMemoryHandle
++  TLinAddr iUserScreen;			// qembian hosted: that chunk's address, which user code may write
+   TBool iWsSwitchOnScreen;
+   TBool iSecureDisplay;
+ 
+--- a/baseport/syborg/fb/syborg_fb.cpp
++++ b/baseport/syborg/fb/syborg_fb.cpp
+@@ -212,6 +212,7 @@
+ 		iPowerDownDfc(&power_down_dfc,this,7)
+ {
+   iScreen = 0;
++  iUserScreen = 0;
+ }
+ 
+ void DLcdPowerHandler::ScreenInfo(TScreenInfoV01& anInfo)
+@@ -219,7 +220,9 @@
+   anInfo.iWindowHandleValid = EFalse;
+   anInfo.iWindowHandle = NULL;
+   anInfo.iScreenAddressValid = ETrue;
+-  anInfo.iScreenAddress = (TAny *)(iChunk->LinearAddress());
++  // Hosted: DPlatChunkHw::LinearAddress is a kernel mapping. User code that writes it faults
++  // (N95 ScDv, KERN-EXEC 3). The shared chunk maps the same pages into the user window.
++  anInfo.iScreenAddress = (TAny *)(iUserScreen ? iUserScreen : iChunk->LinearAddress());
+   anInfo.iScreenSize.iWidth = iVideoInfo.iSizeInPixels.iWidth;
+   anInfo.iScreenSize.iHeight = iVideoInfo.iSizeInPixels.iHeight;
+ }
+@@ -383,6 +386,11 @@
+ 			Kern::ChunkClose(iMemoryChunk);
+ 			iMemoryChunk = NULL;
+ 			}
++		else
++			{
++			iUserScreen = kernAddr;
++			Kern::Printf("SYBLCD: user frame buffer %08x (%d bytes)", iUserScreen, vSize);
++			}
+ 		}
+ 	else
+ 		iMemoryChunk = NULL;
+@@ -465,7 +473,9 @@
+ 		}
+ #endif
+ 	iVideoInfo.iIsMono = KConfigIsMono;
+-	iVideoInfo.iVideoAddress = (TInt)pV;
++	// HAL::Get(EDisplayMemoryAddress) returns this address, and ScDv writes the screen through it.
++	// On the hosted board the hardware-chunk address is kernel-only, so publish the user mapping.
++	iVideoInfo.iVideoAddress = (TInt)(iUserScreen ? iUserScreen : (TLinAddr)pV);
+ 	iVideoInfo.iIsPixelOrderLandscape = KConfigPixelOrderLandscape;
+ 	iVideoInfo.iIsPixelOrderRGB = KConfigPixelOrderRGB;
+ 

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.SymDroid.Light" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/symdroid_light_bg</item>
+        <item name="android:colorAccent">@color/symdroid_accent</item>
+        <item name="android:navigationBarColor">@color/symdroid_light_bg</item>
+        <item name="android:statusBarColor">@color/symdroid_light_bg</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+    <style name="Theme.SymDroid.Dark" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/symdroid_dark_bg</item>
+        <item name="android:colorAccent">@color/symdroid_accent</item>
+        <item name="android:navigationBarColor">@color/symdroid_dark_bg</item>
+        <item name="android:statusBarColor">@color/symdroid_dark_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>
