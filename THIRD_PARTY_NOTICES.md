@@ -1,16 +1,14 @@
 # Third-party notices
 
-SymDroid is built on Qembian and other third-party work. Those projects keep their own licenses and copyright notices. This file cites the license files found in the local Qembian checkouts. It does not replace those files.
+SymDroid is built on Qembian and other third-party work. Those projects keep their own licenses and copyright notices. This file documents the applicable third-party licenses. It does not replace those files.
 
 Nokia firmware, Nokia SDK files, and generated firmware packs are **not** covered by these notices and are **not** part of SymDroid's public source.
 
 ## Qembian
 
-License file found at:
+Upstream project: https://github.com/emgfc/qembian
 
-- `qembian/LICENSE`
-- `qembian-wt-internet-9108/LICENSE` (same Qembian worktree license text)
-- WSL checkouts also carry `LICENSE`, including `/home/mrroh/qembian/LICENSE`, `/home/mrroh/qembian-wt-combined-7e69/LICENSE`, and the release source tree `/home/mrroh/qembian-wt-symdroid-b0c0/LICENSE`
+Original license: `qembian/LICENSE`
 
 Qembian licensing, as stated in `qembian/LICENSE`:
 
@@ -75,3 +73,45 @@ The following are proprietary and are not licensed under Qembian's MIT/EPL/GPL t
 - Nokia Symbian^3 SDK
 
 Obtain those only through lawful means for hardware or archives you own. Do not redistribute them with SymDroid.
+
+## Qembian license text
+
+```
+qembian licensing
+
+Unless a file or the list below says otherwise, the code and documentation in this repository are
+under the MIT License:
+
+  Copyright (c) 2026 qembian contributors
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+  associated documentation files (the "Software"), to deal in the Software without restriction,
+  including without limitation the rights to use, copy, modify, merge, publish, distribute,
+  sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all copies or
+  substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT
+  NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+  NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+  DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT
+  OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Exceptions:
+
+- Eclipse Public License 1.0 (https://www.eclipse.org/legal/epl-v10.html): modifications of and
+  code built into the Symbian Foundation's EPL projects:
+    patches/kernelhwsrv/, patches/qemu-baseport/, personalities/*/patches/,
+    src/standins/, patches/elf2e32_next/
+  and any other file whose header names the EPL.
+- GNU General Public License, version 2 or later: the QEMU board and devices and the QEMU patches:
+    src/qemu-syborg/, patches/qemu-modern/, patches/qemu-unused/
+  and any other file whose header names the GPL.
+
+Third-party sources (QEMU, the Symbian Foundation packages, toolchains) are fetched at build time
+(sources.lock) and keep their own licenses. Nokia firmware and SDKs are not part of this
+repository and are not covered by these terms.
+
+```
